@@ -1,0 +1,220 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-heading: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+}
+
+html,
+body {
+  background-color: #052822;
+  overscroll-behavior-y: contain;
+}
+
+body {
+  font-family: var(--font-sans);
+  background:
+    radial-gradient(circle at 10% 8%, rgba(251, 113, 133, 0.24), transparent 36%),
+    radial-gradient(circle at 90% 10%, rgba(251, 191, 36, 0.22), transparent 38%),
+    radial-gradient(circle at 50% 48%, rgba(20, 184, 166, 0.22), transparent 48%),
+    radial-gradient(circle at 16% 88%, rgba(167, 139, 250, 0.22), transparent 40%),
+    linear-gradient(158deg, #052822 0%, #073835 45%, #08293a 100%);
+  color: #F8FBF9;
+  overflow-x: clip;
+}
+
+h1, h2, h3, h4, .font-heading {
+  font-family: var(--font-heading);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Theme Variant Overrides (Selectable in Admin Website CMS) */
+.theme-sunrise-marigold {
+  background:
+    radial-gradient(circle at 14% 10%, rgba(251, 146, 60, 0.28), transparent 40%),
+    radial-gradient(circle at 86% 18%, rgba(244, 63, 94, 0.24), transparent 38%),
+    radial-gradient(circle at 48% 82%, rgba(20, 184, 166, 0.22), transparent 44%),
+    linear-gradient(160deg, #1b172b 0%, #112d36 52%, #0a302a 100%);
+}
+
+.theme-royal-peacock {
+  background:
+    radial-gradient(circle at 16% 12%, rgba(139, 92, 246, 0.28), transparent 40%),
+    radial-gradient(circle at 84% 16%, rgba(6, 182, 212, 0.26), transparent 40%),
+    radial-gradient(circle at 55% 86%, rgba(236, 72, 153, 0.22), transparent 42%),
+    linear-gradient(160deg, #0e183d 0%, #0b2d40 50%, #072c27 100%);
+}
+
+/* Vibrant Jewel Botanical & Rainbow Floral Conservatory Surfaces */
+.conservatory-card,
+.gallery-card {
+  background:
+    radial-gradient(circle at 6% 8%, rgba(251, 113, 133, 0.26), transparent 38%),
+    radial-gradient(circle at 94% 86%, rgba(251, 191, 36, 0.24), transparent 40%),
+    radial-gradient(circle at 90% 10%, rgba(167, 139, 250, 0.22), transparent 36%),
+    radial-gradient(circle at 18% 86%, rgba(34, 211, 238, 0.20), transparent 36%),
+    linear-gradient(150deg, rgba(11, 64, 54, 0.96) 0%, rgba(7, 40, 44, 0.98) 100%);
+  border: 1px solid rgba(52, 211, 153, 0.42);
+  box-shadow:
+    0 22px 52px -16px rgba(0, 0, 0, 0.58),
+    0 0 48px -12px rgba(20, 184, 166, 0.36),
+    inset 0 1px 0 rgba(253, 224, 71, 0.22);
+  transform: translateZ(0);
+}
+
+.conservatory-card-soft,
+.gallery-card-soft {
+  background:
+    radial-gradient(circle at 92% 8%, rgba(244, 114, 182, 0.12), transparent 40%),
+    linear-gradient(155deg, rgba(10, 48, 43, 0.9) 0%, rgba(7, 34, 38, 0.94) 100%);
+  border: 1px solid rgba(52, 211, 153, 0.28);
+}
+
+.conservatory-card-interactive,
+.gallery-card-interactive {
+  background:
+    radial-gradient(circle at 95% 6%, rgba(251, 191, 36, 0.16), transparent 36%),
+    radial-gradient(circle at 8% 92%, rgba(244, 114, 182, 0.14), transparent 36%),
+    linear-gradient(155deg, rgba(12, 58, 50, 0.92) 0%, rgba(7, 36, 40, 0.96) 100%);
+  border: 1px solid rgba(52, 211, 153, 0.32);
+  box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.5);
+  transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.conservatory-card-interactive:hover,
+.gallery-card-interactive:hover {
+  transform: translateY(-3px);
+  border-color: rgba(251, 191, 36, 0.65);
+  box-shadow:
+    0 18px 38px -12px rgba(16, 185, 129, 0.36),
+    0 0 30px -6px rgba(251, 113, 133, 0.28);
+}
+
+.glass-panel {
+  background-color: rgba(9, 44, 39, 0.93);
+  border: 1px solid rgba(52, 211, 153, 0.28);
+  box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.55);
+}
+
+.glass-panel-glow {
+  background:
+    radial-gradient(circle at 88% 12%, rgba(251, 191, 36, 0.14), transparent 38%),
+    linear-gradient(155deg, rgba(13, 58, 49, 0.96) 0%, rgba(6, 33, 35, 0.98) 100%);
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  box-shadow: 0 16px 40px -12px rgba(16, 185, 129, 0.35);
+}
+
+.glass-card-interactive {
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.glass-card-interactive:hover {
+  transform: translateY(-2px);
+  border-color: rgba(52, 211, 153, 0.58);
+  box-shadow: 0 14px 32px -12px rgba(16, 185, 129, 0.3);
+}
+
+/* Smooth configurable-duration Ken Burns showcase motion */
+@keyframes kenBurns5s {
+  0% {
+    transform: scale(1) translate3d(0%, 0%, 0);
+  }
+  50% {
+    transform: scale(1.08) translate3d(-1.5%, -1%, 0);
+  }
+  100% {
+    transform: scale(1.03) translate3d(1%, -0.5%, 0);
+  }
+}
+
+.animate-ken-burns-5s {
+  animation: kenBurns5s var(--reel-duration, 5s) ease-in-out infinite alternate;
+}
+
+@keyframes reelProgress5s {
+  0% {
+    width: 0%;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+.animate-reel-progress-5s {
+  animation: reelProgress5s var(--reel-duration, 5s) linear infinite;
+}
+
+/* Spinning DNA Double Helix & Floral Petal Animations */
+@keyframes dnaRungSpin {
+  0% {
+    transform: scaleX(1);
+    opacity: 0.95;
+  }
+  50% {
+    transform: scaleX(0.18);
+    opacity: 0.45;
+  }
+  100% {
+    transform: scaleX(-1);
+    opacity: 0.95;
+  }
+}
+
+.dna-rung {
+  animation: dnaRungSpin 3.4s ease-in-out infinite alternate;
+}
+
+@keyframes dnaWavePulse {
+  0%, 100% {
+    opacity: 0.88;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.dna-strand-a,
+.dna-strand-b {
+  animation: dnaWavePulse 4.2s ease-in-out infinite;
+}
+
+@keyframes petalFloat {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(2.5deg);
+  }
+}
+
+.petal-float {
+  animation: petalFloat 6s ease-in-out infinite;
+  transform-origin: center;
+}
+
+/* Emerald Conservatory Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #052622;
+}
+::-webkit-scrollbar-thumb {
+  background: #0f766e;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #10B981;
+}

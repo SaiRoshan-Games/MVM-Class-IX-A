@@ -1,0 +1,27 @@
+{
+  "sessionSecret": "5499105058db00bea35e2eaf060ddc5d957b6a5f8c05409409d6d0efcff99540",
+  "accounts": {
+    "primary": {
+      "docKey": "primary",
+      "adminId": "SAIROSHAN",
+      "displayName": "Sai Roshan.P",
+      "role": "main_admin",
+      "status": "active",
+      "createdBy": "RoshanMVM",
+      "salt": "10bcfe7217d624f084951e4f61741d5e",
+      "passwordHash": "bae13f643c311045f7f0377ce5fb983c9003734078a4429fc8b5d7b7aec8d22e",
+      "updatedAt": "2026-11-15T21:18:17.659Z"
+    },
+    "sub_Admin_Officer": {
+      "docKey": "sub_Admin_Officer",
+      "adminId": "Admin Officer",
+      "displayName": "AO",
+      "role": "sub_admin",
+      "status": "active",
+      "createdBy": "SAIROSHAN",
+      "salt": "4038150f91839764fd26c66d6c7403f0",
+      "passwordHash": "a4967d0bf9dda54d420c4a0013263cbf8c864f4a5877e20ed62aba47beb90874",
+      "updatedAt": "2026-11-18T07:12:53.308Z"
+    }
+  }
+}

@@ -1,0 +1,197 @@
+{
+  "entities": {
+    "Team": {
+      "title": "Team",
+      "description": "Exhibition team representing Class 9-A student innovators",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique team identifier" },
+        "number": { "type": "number", "description": "Team project number" },
+        "name": { "type": "string", "description": "Students main project / team name" },
+        "code": { "type": "string", "minLength": 4, "maxLength": 4, "description": "Unique 4-letter uppercase access code" },
+        "title": { "type": "string", "description": "SDG-3 correlated exhibition project title" },
+        "subdomainId": { "type": "string", "description": "SDG 3 subdomain identifier" },
+        "subdomainName": { "type": "string", "description": "SDG 3 subdomain display name" },
+        "problem": { "type": "string", "description": "Problem statement addressed" },
+        "solution": { "type": "string", "description": "Scientific or technological proposed solution" },
+        "features": { "type": "array", "description": "List of core innovations and features" },
+        "applications": { "type": "string", "description": "Real world community applications" },
+        "imageUrl": { "type": "string", "description": "Project model banner URL or compressed JPEG data URI" },
+        "bannerHasBakedTitle": { "type": "boolean", "description": "True when image pixels already contain the rendered title plate" },
+        "demoBadge": { "type": "string", "description": "Demonstration format label" },
+        "demoHtmlUrl": { "type": "string", "description": "URL path to interactive HTML student app demo" },
+        "demoHtmlName": { "type": "string", "description": "Display filename for interactive HTML download" },
+        "demoAndroidZipUrl": { "type": "string", "description": "URL path to auto-packaged Android Studio WebView ZIP project" },
+        "demoApkUrl": { "type": "string", "description": "URL path to uploaded Android APK installer" },
+        "demoApkName": { "type": "string", "description": "Display filename for Android APK installer" },
+        "pptHeadline": { "type": "string", "description": "Concise headline shown on the Classroom PPT slide" },
+        "pptBullets": { "type": "array", "description": "Concise AI or Admin curated talking points for the Classroom PPT slide" },
+        "makingMediaUrl": { "type": "string", "description": "URL path to configurable model making video reel (.mp4) synthesized from uploaded video or photo" },
+        "makingMediaType": { "type": "string", "enum": ["video", "photo", ""], "description": "Rendered media type for the making showcase (empty if unset)" },
+        "makingSourceKind": { "type": "string", "enum": ["video", "photo", ""], "description": "Original uploaded source kind before MP4 synthesis (empty if unset)" },
+        "makingDurationSec": { "type": "number", "description": "Admin-configurable making showcase duration in seconds (0 when unset, 2-30s when active)" },
+        "makingCaption": { "type": "string", "description": "Short caption describing the model making showcase" },
+        "members": { "type": "array", "description": "Student members with names, roles, and photo URLs" },
+        "ratingCount": { "type": "number", "description": "Total count of visitor ratings" },
+        "ratingAverage": { "type": "number", "description": "Average rating score from 0 to 5" },
+        "isDisplayOnly": { "type": "boolean", "description": "True when showcase is a non-competitive Class IX-A collective display rather than a scored competition booth" },
+        "updatedAt": { "type": "string", "description": "Last updated timestamp" }
+      },
+      "required": ["id", "number", "name", "code", "title", "subdomainId", "subdomainName", "problem", "solution", "members"]
+    },
+    "Rating": {
+      "title": "Rating",
+      "description": "Visitor star rating and review feedback for a project team",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique rating ID" },
+        "teamId": { "type": "string", "description": "Target team identifier" },
+        "stars": { "type": "number", "description": "Star score between 1 and 5" },
+        "feedback": { "type": "string", "minLength": 1, "maxLength": 1000, "description": "Mandatory written review feedback" },
+        "attendeeName": { "type": "string", "description": "Name of visiting parent or guest" },
+        "raterRole": { "type": "string", "enum": ["parent", "guest", "teacher", "student"], "description": "Visitor identity category" },
+        "parentOfStudent": { "type": "string", "description": "Student name if visitor is a parent" },
+        "deviceId": { "type": "string", "description": "Device session ID for duplicate prevention" },
+        "createdAt": { "type": "string", "description": "Submission timestamp" }
+      },
+      "required": ["teamId", "stars", "feedback", "attendeeName", "deviceId"]
+    },
+    "AppRating": {
+      "title": "AppRating",
+      "description": "Dedicated parent and guest ratings and feedback for the Science Expo 9-A Website created by Sai Roshan.P",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique website rating ID" },
+        "stars": { "type": "number", "description": "Star score between 1 and 5" },
+        "attendeeName": { "type": "string", "description": "Name of visiting parent or guest" },
+        "raterRole": { "type": "string", "enum": ["parent", "guest", "teacher", "student"], "description": "Visitor identity category" },
+        "parentOfStudent": { "type": "string", "description": "Student name if visitor is a parent" },
+        "feedback": { "type": "string", "minLength": 1, "maxLength": 1000, "description": "Mandatory feedback on the Science Expo 9-A Website" },
+        "deviceId": { "type": "string", "description": "Device session ID for duplicate prevention" },
+        "createdAt": { "type": "string", "description": "Submission timestamp" }
+      },
+      "required": ["stars", "feedback", "attendeeName", "deviceId"]
+    },
+    "ExhibitionSetting": {
+      "title": "ExhibitionSetting",
+      "description": "Global exhibition CMS configuration, home copy, PPT controls, and voting toggles",
+      "type": "object",
+      "properties": {
+        "isVotingOpen": { "type": "boolean", "description": "Whether visitor ratings are currently accepted" },
+        "areResultsPublished": { "type": "boolean", "description": "Whether final podium results are published" },
+        "votingEndsLabel": { "type": "string", "description": "Voting status label" },
+        "announcement": { "type": "string", "description": "Official broadcast banner message" },
+        "appTitle": { "type": "string", "description": "Main exhibition display title" },
+        "classBadge": { "type": "string", "description": "Highlighted class label (e.g. CLASS 9-A)" },
+        "heroEyebrow": { "type": "string", "description": "Top hero kicker label" },
+        "schoolName": { "type": "string", "description": "School name" },
+        "schoolLocation": { "type": "string", "description": "School campus location & subtitle" },
+        "tagline": { "type": "string", "description": "Hero tagline" },
+        "heroSubtitle": { "type": "string", "description": "Hero welcome summary" },
+        "heroBannerUrl": { "type": "string", "description": "Custom compressed or static Home hero showcase image" },
+        "sdg17BadgeLabel": { "type": "string", "description": "Top 17 SDGs header button label" },
+        "sdg3BadgeLabel": { "type": "string", "description": "Top SDG 3 header button label" },
+        "feature1Title": { "type": "string", "description": "Home highlight card 1 heading" },
+        "feature1Desc": { "type": "string", "description": "Home highlight card 1 summary" },
+        "feature2Title": { "type": "string", "description": "Home highlight card 2 heading" },
+        "feature2Desc": { "type": "string", "description": "Home highlight card 2 summary" },
+        "ctaCodeLabel": { "type": "string", "description": "Primary Team Code CTA label" },
+        "ctaProjectsLabel": { "type": "string", "description": "Projects gallery button label" },
+        "ctaSdgLabel": { "type": "string", "description": "SDG 3 Explorer button label" },
+        "homeCycleSeconds": { "type": "number", "description": "Auto-cycle interval in seconds for Home project deck" },
+        "showAnnouncementBar": { "type": "boolean", "description": "Whether bottom announcement bar renders on Home" },
+        "showDevCredit": { "type": "boolean", "description": "Whether developer attribution strip renders on Home" },
+        "showFeatureCards": { "type": "boolean", "description": "Whether the 2 highlight cards render on Home" },
+        "showUpcomingQueue": { "type": "boolean", "description": "Whether the next-up 3 team preview buttons render" },
+        "pptSubtitle": { "type": "string", "description": "Classroom PPT deck subtitle" },
+        "pptAutoAdvanceSeconds": { "type": "number", "description": "Seconds per slide during Classroom PPT auto-play" },
+        "enablePptMusic": { "type": "boolean", "description": "Whether the pleasant exhibition instrumental soundtrack plays with Classroom PPT" },
+        "themeVariant": { "type": "string", "description": "Active exhibition gallery visual theme identifier" }
+      },
+      "required": ["isVotingOpen", "areResultsPublished"]
+    },
+    "AdminAccount": {
+      "title": "AdminAccount",
+      "description": "Hashed ID and password credential record for Main Admin and Sub-Admin RBAC access",
+      "type": "object",
+      "properties": {
+        "adminId": { "type": "string", "description": "Admin login username ID" },
+        "displayName": { "type": "string", "description": "Admin display name (e.g. Sai Roshan.P)" },
+        "role": { "type": "string", "enum": ["main_admin", "sub_admin", "ppt_viewer"], "description": "Assigned RBAC role" },
+        "status": { "type": "string", "enum": ["active", "disabled"], "description": "Account status" },
+        "createdBy": { "type": "string", "description": "Main admin ID who provisioned this account" },
+        "salt": { "type": "string", "description": "Random cryptographic salt" },
+        "passwordHash": { "type": "string", "description": "PBKDF2 hashed password digest" },
+        "updatedAt": { "type": "string", "description": "Last credential change timestamp" }
+      },
+      "required": ["adminId", "salt", "passwordHash"]
+    },
+    "ApprovalRequest": {
+      "title": "ApprovalRequest",
+      "description": "Queued major change proposed by a Sub-Admin awaiting Main Admin approval",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique approval request ID" },
+        "requestedByAdminId": { "type": "string", "description": "Sub-Admin ID submitting the edit" },
+        "requestedByName": { "type": "string", "description": "Sub-Admin display name" },
+        "requestedByRole": { "type": "string", "description": "Role at time of request" },
+        "actionType": { "type": "string", "enum": ["update_team", "add_team", "delete_team", "update_settings", "reset_ratings"], "description": "Type of major change requested" },
+        "targetId": { "type": "string", "description": "Target team ID or settings key" },
+        "summary": { "type": "string", "description": "Human-readable change summary for Main Admin review" },
+        "payload": { "type": "object", "description": "Structured patch payload applied upon approval" },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"], "description": "Approval workflow state" },
+        "reviewedBy": { "type": "string", "description": "Main Admin ID who approved or rejected" },
+        "createdAt": { "type": "string", "description": "Request submission timestamp" },
+        "reviewedAt": { "type": "string", "description": "Review decision timestamp" }
+      },
+      "required": ["id", "requestedByAdminId", "actionType", "summary", "status"]
+    },
+    "MediaChunk": {
+      "title": "MediaChunk",
+      "description": "Chunked binary media storage for persistent uploaded model-making videos, photos, and app demos across server restarts",
+      "type": "object",
+      "properties": {
+        "fileKey": { "type": "string", "minLength": 3, "maxLength": 180, "description": "Normalized unique file key combining folder and sanitized filename" },
+        "folder": { "type": "string", "enum": ["making", "photos", "apps"], "description": "Media subfolder category" },
+        "fileName": { "type": "string", "minLength": 1, "maxLength": 180, "description": "Original sanitized file name" },
+        "mimeType": { "type": "string", "minLength": 3, "maxLength": 100, "description": "MIME type of the stored media asset" },
+        "chunkIndex": { "type": "number", "description": "Zero-based sequential chunk index" },
+        "totalChunks": { "type": "number", "description": "Total chunk count for reassembly" },
+        "byteSize": { "type": "number", "description": "Total original file size in bytes" },
+        "dataBase64": { "type": "string", "maxLength": 750000, "description": "Base64 encoded slice of media bytes (<=450KB raw)" },
+        "createdAt": { "type": "string", "maxLength": 64, "description": "ISO timestamp when chunk was persisted" }
+      },
+      "required": ["fileKey", "folder", "fileName", "mimeType", "chunkIndex", "totalChunks", "byteSize", "dataBase64"]
+    }
+  },
+  "firestore": {
+    "/teams/{teamId}": {
+      "schema": { "$ref": "#/entities/Team" },
+      "description": "Collection of exhibition project teams synced across Web and Classroom PPT"
+    },
+    "/ratings/{ratingId}": {
+      "schema": { "$ref": "#/entities/Rating" },
+      "description": "Collection of visitor ratings and feedback"
+    },
+    "/appRatings/{ratingId}": {
+      "schema": { "$ref": "#/entities/AppRating" },
+      "description": "Collection of visitor ratings for the Science Expo 9-A Website by Sai Roshan.P"
+    },
+    "/exhibition/settings": {
+      "schema": { "$ref": "#/entities/ExhibitionSetting" },
+      "description": "Global exhibition CMS and Classroom PPT settings"
+    },
+    "/adminAccounts/{accountId}": {
+      "schema": { "$ref": "#/entities/AdminAccount" },
+      "description": "Hashed Main Admin and Sub-Admin ID/Password credentials"
+    },
+    "/approvalRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/ApprovalRequest" },
+      "description": "Sub-Admin proposed major changes pending Main Admin approval"
+    },
+    "/mediaChunks/{chunkId}": {
+      "schema": { "$ref": "#/entities/MediaChunk" },
+      "description": "Persistent chunked storage for uploaded videos, photos, and student app files"
+    }
+  }
+}

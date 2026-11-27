@@ -1,0 +1,6 @@
+{
+  "name": "MVM Project Day - Class 9-A",
+  "description": "Exhibition platform for Class 9-A at Maharishi Vidya Mandir, Pondicherry, showcasing student health innovations addressing UN SDG 3 (Good Health and Well-being).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

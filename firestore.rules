@@ -1,0 +1,221 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Default deny all unknown paths
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidTeam(data) {
+      return data.id is string && data.id.size() <= 128 &&
+             data.number is number &&
+             data.name is string && data.name.size() <= 120 &&
+             data.code is string && data.code.size() == 4 &&
+             data.title is string && data.title.size() <= 220 &&
+             data.subdomainId is string && data.subdomainId.size() <= 100 &&
+             data.subdomainName is string && data.subdomainName.size() <= 150 &&
+             data.problem is string && data.problem.size() <= 4000 &&
+             data.solution is string && data.solution.size() <= 4000 &&
+             data.members is list && data.members.size() <= 10 &&
+             (!('features' in data) || (data.features is list && data.features.size() <= 12)) &&
+             (!('applications' in data) || (data.applications is string && data.applications.size() <= 2000)) &&
+             (!('demoBadge' in data) || (data.demoBadge is string && data.demoBadge.size() <= 120)) &&
+             (!('demoHtmlUrl' in data) || (data.demoHtmlUrl is string && data.demoHtmlUrl.size() <= 500)) &&
+             (!('demoHtmlName' in data) || (data.demoHtmlName is string && data.demoHtmlName.size() <= 160)) &&
+             (!('demoAndroidZipUrl' in data) || (data.demoAndroidZipUrl is string && data.demoAndroidZipUrl.size() <= 500)) &&
+             (!('demoApkUrl' in data) || (data.demoApkUrl is string && data.demoApkUrl.size() <= 500)) &&
+             (!('demoApkName' in data) || (data.demoApkName is string && data.demoApkName.size() <= 160)) &&
+             (!('pptHeadline' in data) || (data.pptHeadline is string && data.pptHeadline.size() <= 220)) &&
+             (!('pptBullets' in data) || (data.pptBullets is list && data.pptBullets.size() <= 8)) &&
+             (!('makingMediaUrl' in data) || (data.makingMediaUrl is string && data.makingMediaUrl.size() <= 500)) &&
+             (!('makingMediaType' in data) || data.makingMediaType in ['video', 'photo', '']) &&
+             (!('makingSourceKind' in data) || data.makingSourceKind in ['video', 'photo', '']) &&
+             (!('makingDurationSec' in data) || (data.makingDurationSec is number && data.makingDurationSec >= 0 && data.makingDurationSec <= 60)) &&
+             (!('makingCaption' in data) || (data.makingCaption is string && data.makingCaption.size() <= 200)) &&
+             (!('bannerHasBakedTitle' in data) || data.bannerHasBakedTitle is bool) &&
+             (!('ratingCount' in data) || (data.ratingCount is number && data.ratingCount >= 0)) &&
+             (!('ratingAverage' in data) || (data.ratingAverage is number && (data.ratingAverage == 0 || (data.ratingAverage >= 1 && data.ratingAverage <= 5)))) &&
+             (!('isDisplayOnly' in data) || data.isDisplayOnly is bool) &&
+             (!('imageUrl' in data) || (data.imageUrl is string && data.imageUrl.size() <= 650000));
+    }
+
+    function isValidRating(data) {
+      return data.teamId is string && data.teamId.size() <= 128 &&
+             data.stars is number && data.stars >= 1 && data.stars <= 5 &&
+             data.attendeeName is string && data.attendeeName.size() >= 1 && data.attendeeName.size() <= 100 &&
+             data.deviceId is string && data.deviceId.size() >= 4 && data.deviceId.size() <= 128 &&
+             data.feedback is string && data.feedback.size() >= 1 && data.feedback.size() <= 1000 &&
+             (!('raterRole' in data) || data.raterRole in ['parent', 'guest', 'teacher', 'student']) &&
+             (!('parentOfStudent' in data) || data.parentOfStudent == null || (data.parentOfStudent is string && data.parentOfStudent.size() <= 100));
+    }
+
+    function isValidAppRating(data) {
+      return data.stars is number && data.stars >= 1 && data.stars <= 5 &&
+             data.attendeeName is string && data.attendeeName.size() >= 1 && data.attendeeName.size() <= 100 &&
+             data.deviceId is string && data.deviceId.size() >= 4 && data.deviceId.size() <= 128 &&
+             data.feedback is string && data.feedback.size() >= 1 && data.feedback.size() <= 1000 &&
+             (!('raterRole' in data) || data.raterRole in ['parent', 'guest', 'teacher', 'student']) &&
+             (!('parentOfStudent' in data) || data.parentOfStudent == null || (data.parentOfStudent is string && data.parentOfStudent.size() <= 100));
+    }
+
+    function isValidSettings(data) {
+      return (!('isVotingOpen' in data) || data.isVotingOpen is bool) &&
+             (!('areResultsPublished' in data) || data.areResultsPublished is bool) &&
+             (!('votingEndsLabel' in data) || (data.votingEndsLabel is string && data.votingEndsLabel.size() <= 120)) &&
+             (!('announcement' in data) || (data.announcement is string && data.announcement.size() <= 1000)) &&
+             (!('appTitle' in data) || (data.appTitle is string && data.appTitle.size() <= 80)) &&
+             (!('classBadge' in data) || (data.classBadge is string && data.classBadge.size() <= 40)) &&
+             (!('heroEyebrow' in data) || (data.heroEyebrow is string && data.heroEyebrow.size() <= 120)) &&
+             (!('schoolName' in data) || (data.schoolName is string && data.schoolName.size() <= 120)) &&
+             (!('schoolLocation' in data) || (data.schoolLocation is string && data.schoolLocation.size() <= 160)) &&
+             (!('tagline' in data) || (data.tagline is string && data.tagline.size() <= 120)) &&
+             (!('heroSubtitle' in data) || (data.heroSubtitle is string && data.heroSubtitle.size() <= 600)) &&
+             (!('featuredTeamId' in data) || (data.featuredTeamId is string && data.featuredTeamId.size() <= 128)) &&
+             (!('heroBannerUrl' in data) || (data.heroBannerUrl is string && data.heroBannerUrl.size() <= 650000)) &&
+             (!('sdg17BadgeLabel' in data) || (data.sdg17BadgeLabel is string && data.sdg17BadgeLabel.size() <= 40)) &&
+             (!('sdg3BadgeLabel' in data) || (data.sdg3BadgeLabel is string && data.sdg3BadgeLabel.size() <= 40)) &&
+             (!('feature1Title' in data) || (data.feature1Title is string && data.feature1Title.size() <= 80)) &&
+             (!('feature1Desc' in data) || (data.feature1Desc is string && data.feature1Desc.size() <= 240)) &&
+             (!('feature2Title' in data) || (data.feature2Title is string && data.feature2Title.size() <= 80)) &&
+             (!('feature2Desc' in data) || (data.feature2Desc is string && data.feature2Desc.size() <= 240)) &&
+             (!('ctaCodeLabel' in data) || (data.ctaCodeLabel is string && data.ctaCodeLabel.size() <= 60)) &&
+             (!('ctaProjectsLabel' in data) || (data.ctaProjectsLabel is string && data.ctaProjectsLabel.size() <= 60)) &&
+             (!('ctaSdgLabel' in data) || (data.ctaSdgLabel is string && data.ctaSdgLabel.size() <= 60)) &&
+             (!('homeCycleSeconds' in data) || (data.homeCycleSeconds is number && data.homeCycleSeconds >= 2 && data.homeCycleSeconds <= 30)) &&
+             (!('showAnnouncementBar' in data) || data.showAnnouncementBar is bool) &&
+             (!('showDevCredit' in data) || data.showDevCredit is bool) &&
+             (!('showFeatureCards' in data) || data.showFeatureCards is bool) &&
+             (!('showUpcomingQueue' in data) || data.showUpcomingQueue is bool) &&
+             (!('pptSubtitle' in data) || (data.pptSubtitle is string && data.pptSubtitle.size() <= 240)) &&
+             (!('pptAutoAdvanceSeconds' in data) || (data.pptAutoAdvanceSeconds is number && data.pptAutoAdvanceSeconds >= 2 && data.pptAutoAdvanceSeconds <= 60)) &&
+             (!('enablePptMusic' in data) || data.enablePptMusic is bool) &&
+             (!('themeVariant' in data) || (data.themeVariant is string && data.themeVariant.size() <= 40));
+    }
+
+    function isValidAdminAccount(data) {
+      return data.adminId is string && data.adminId.size() >= 3 && data.adminId.size() <= 64 &&
+             data.salt is string && data.salt.size() >= 8 && data.salt.size() <= 64 &&
+             data.passwordHash is string && data.passwordHash.size() >= 32 && data.passwordHash.size() <= 128 &&
+             (!('displayName' in data) || (data.displayName is string && data.displayName.size() <= 100)) &&
+             (!('role' in data) || data.role in ['main_admin', 'sub_admin', 'ppt_viewer']) &&
+             (!('status' in data) || data.status in ['active', 'disabled']) &&
+             (!('createdBy' in data) || (data.createdBy is string && data.createdBy.size() <= 64));
+    }
+
+    function isValidAdminIndex(data) {
+      return data.accountIds is list && data.accountIds.size() <= 30;
+    }
+
+    function isValidApprovalRequest(data) {
+      return data.id is string && data.id.size() <= 128 &&
+             data.requestedByAdminId is string && data.requestedByAdminId.size() >= 2 && data.requestedByAdminId.size() <= 64 &&
+             (!('requestedByName' in data) || (data.requestedByName is string && data.requestedByName.size() <= 100)) &&
+             (!('requestedByRole' in data) || (data.requestedByRole is string && data.requestedByRole.size() <= 32)) &&
+             data.actionType in ['update_team', 'add_team', 'delete_team', 'update_settings', 'reset_ratings'] &&
+             (!('targetId' in data) || (data.targetId is string && data.targetId.size() <= 128)) &&
+             data.summary is string && data.summary.size() >= 2 && data.summary.size() <= 300 &&
+             (!('payload' in data) || data.payload is map) &&
+             data.status in ['pending', 'approved', 'rejected'] &&
+             (!('reviewedBy' in data) || (data.reviewedBy is string && data.reviewedBy.size() <= 64));
+    }
+
+    function isValidMediaChunk(data) {
+      return data.keys().hasAll(['fileKey', 'folder', 'fileName', 'mimeType', 'chunkIndex', 'totalChunks', 'byteSize', 'dataBase64']) &&
+             data.keys().hasOnly(['fileKey', 'folder', 'fileName', 'mimeType', 'chunkIndex', 'totalChunks', 'byteSize', 'dataBase64', 'createdAt']) &&
+             data.fileKey is string && data.fileKey.size() >= 3 && data.fileKey.size() <= 180 &&
+             data.folder in ['making', 'photos', 'apps'] &&
+             data.fileName is string && data.fileName.size() >= 1 && data.fileName.size() <= 180 &&
+             data.mimeType is string && data.mimeType.size() >= 3 && data.mimeType.size() <= 100 &&
+             data.chunkIndex is number && data.chunkIndex >= 0 && data.chunkIndex < 60 &&
+             data.totalChunks is number && data.totalChunks >= 1 && data.totalChunks <= 60 &&
+             data.chunkIndex < data.totalChunks &&
+             data.byteSize is number && data.byteSize >= 1 && data.byteSize <= 25000000 &&
+             data.dataBase64 is string && data.dataBase64.size() >= 1 && data.dataBase64.size() <= 750000 &&
+             (!('createdAt' in data) || (data.createdAt is string && data.createdAt.size() <= 64));
+    }
+
+    // Teams collection: public exhibition read; schema-validated updates/creation/deletion
+    match /teams/{teamId} {
+      allow read: if true;
+      allow create, update: if isValidId(teamId) && (
+        isValidTeam(incoming()) ||
+        (
+          resource != null &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['ratingCount', 'ratingAverage', 'updatedAt']) &&
+          incoming().ratingCount is number &&
+          incoming().ratingAverage is number &&
+          (incoming().ratingAverage == 0 || (incoming().ratingAverage >= 1 && incoming().ratingAverage <= 5))
+        )
+      );
+      allow delete: if isValidId(teamId);
+    }
+
+    // Ratings collection: public read & validated creation; deletion for moderation/reset
+    match /ratings/{ratingId} {
+      allow read: if true;
+      allow create: if isValidId(ratingId) && isValidRating(incoming());
+      allow update, delete: if isValidId(ratingId);
+    }
+
+    // Dedicated App/Website Rating collection for Science Expo 9-A Website Created By Sai Roshan.P
+    match /appRatings/{ratingId} {
+      allow read: if true;
+      allow create: if isValidId(ratingId) && isValidAppRating(incoming());
+      allow update, delete: if isValidId(ratingId);
+    }
+
+    // Exhibition settings: public read; schema-validated write
+    match /exhibition/{settingId} {
+      allow read: if true;
+      allow write: if isValidId(settingId) && isValidSettings(incoming());
+    }
+
+    // Admin & Sub-Admin credential hashes (PBKDF2 salted; allow list disabled to prevent collection scraping)
+    match /adminAccounts/{accountId} {
+      allow get: if isValidId(accountId);
+      allow list: if false;
+      allow create, update: if isValidId(accountId) && (
+        (accountId == 'index' && isValidAdminIndex(incoming())) ||
+        (accountId != 'index' && isValidAdminAccount(incoming()))
+      );
+      allow delete: if isValidId(accountId) && accountId != 'primary' && accountId != 'index';
+    }
+
+    // Sub-Admin approval queue pending Main Admin review
+    match /approvalRequests/{requestId} {
+      allow get: if isValidId(requestId);
+      allow list: if resource.data.status in ['pending', 'approved', 'rejected'];
+      allow create: if isValidId(requestId) &&
+                       isValidApprovalRequest(incoming()) &&
+                       incoming().status == 'pending';
+      allow update: if isValidId(requestId) &&
+                       isValidApprovalRequest(incoming()) &&
+                       existing().status == 'pending' &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['status', 'reviewedBy', 'reviewedAt']) &&
+                       incoming().status in ['approved', 'rejected'];
+      allow delete: if isValidId(requestId);
+    }
+
+    // Persistent chunked binary media storage (allow list disabled; fetched directly by deterministic chunkId)
+    match /mediaChunks/{chunkId} {
+      allow get: if isValidId(chunkId);
+      allow list: if false;
+      allow create, update: if isValidId(chunkId) && isValidMediaChunk(incoming());
+      allow delete: if isValidId(chunkId);
+    }
+  }
+}
